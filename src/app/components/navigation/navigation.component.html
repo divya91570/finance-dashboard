@@ -1,0 +1,35 @@
+<nav class="navigation">
+  <div class="nav-container">
+    <div class="nav-links">
+      <a 
+        href="/dashboard" 
+        class="nav-link" 
+        [class.active]="isActive('/dashboard')"
+        (click)="navigateTo('/dashboard'); $event.preventDefault()"
+      >
+        <i data-lucide="pie-chart"></i>
+        <span>Dashboard</span>
+      </a>
+      
+      <a 
+        href="/transactions" 
+        class="nav-link" 
+        [class.active]="isActive('/transactions')"
+        (click)="navigateTo('/transactions'); $event.preventDefault()"
+      >
+        <i data-lucide="list"></i>
+        <span>Transactions</span>
+      </a>
+      
+      <a 
+        href="/insights" 
+        class="nav-link" 
+        [class.active]="isActive('/insights')"
+        (click)="navigateTo('/insights'); $event.preventDefault()"
+      >
+        <i data-lucide="lightbulb"></i>
+        <span>Insights</span>
+      </a>
+    </div>
+  </div>
+</nav>

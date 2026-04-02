@@ -1,0 +1,76 @@
+<div class="insights-container">
+  <div class="insights-header">
+    <h2>Financial Insights</h2>
+    <p>Smart observations about your spending patterns</p>
+  </div>
+
+  <div class="insights-grid">
+    <div 
+      *ngFor="let insight of insights" 
+      class="insight-card"
+      [ngClass]="getInsightColor(insight.type)"
+    >
+      <div class="insight-icon">
+        <i [attr.data-lucide]="getInsightIcon(insight.type)"></i>
+      </div>
+      
+      <div class="insight-content">
+        <h3 class="insight-title">{{ insight.title }}</h3>
+        <p class="insight-description">{{ insight.description }}</p>
+        
+        <div class="insight-footer">
+          <span *ngIf="insight.value" class="insight-value">{{ insight.value }}</span>
+          
+          <div *ngIf="insight.trend" class="insight-trend">
+            <i 
+              [attr.data-lucide]="'trending-up'" 
+              *ngIf="insight.trend === 'up'"
+              class="trend-up"
+            ></i>
+            <i 
+              [attr.data-lucide]="'trending-down'" 
+              *ngIf="insight.trend === 'down'"
+              class="trend-down"
+            ></i>
+            <i 
+              [attr.data-lucide]="'minus'" 
+              *ngIf="insight.trend === 'neutral'"
+              class="trend-neutral"
+            ></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <h3>Quick Actions</h3>
+    <div class="actions-grid">
+      <button class="action-card" (click)="clearData()">
+        <i [attr.data-lucide]="'trash-2'"></i>
+        <span>Clear All Data</span>
+      </button>
+      
+      <button class="action-card" (click)="exportData('json')">
+        <i [attr.data-lucide]="'download'"></i>
+        <span>Export JSON</span>
+      </button>
+      
+      <button class="action-card" (click)="exportData('csv')">
+        <i [attr.data-lucide]="'file-text'"></i>
+        <span>Export CSV</span>
+      </button>
+      
+      <button class="action-card">
+        <i [attr.data-lucide]="'settings'"></i>
+        <span>Budget Settings</span>
+      </button>
+      
+      <button class="action-card">
+        <i [attr.data-lucide]="'bell'"></i>
+        <span>Set Alerts</span>
+      </button>
+    </div>
+  </div>
+</div>

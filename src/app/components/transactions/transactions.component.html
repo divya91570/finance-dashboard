@@ -1,0 +1,214 @@
+<div class="transactions-container">
+  <div class="transactions-header">
+    <h2>Transactions</h2>
+    <div class="header-actions">
+      <button 
+        *ngIf="authService.isAdmin()" 
+        class="btn btn-primary"
+        (click)="showAddTransactionForm()"
+      >
+        <i [attr.data-lucide]="'plus'"></i>
+        Add Transaction
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>Search</label>
+        <input 
+          type="text" 
+          placeholder="Search transactions..."
+          [(ngModel)]="searchTerm"
+          (input)="onFilterChange()"
+          class="filter-input"
+        >
+      </div>
+
+      <div class="filter-group">
+        <label>Category</label>
+        <select [(ngModel)]="selectedCategory" (change)="onFilterChange()" class="filter-select">
+          <option value="all">All Categories</option>
+          <optgroup label="Expenses">
+            <option value="Food">🍔 Food & Dining</option>
+            <option value="Transport">🚗 Transportation</option>
+            <option value="Entertainment">🎬 Entertainment</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Bills">📄 Bills & Utilities</option>
+            <option value="Healthcare">🏥 Healthcare</option>
+            <option value="Education">📚 Education</option>
+          </optgroup>
+          <optgroup label="Income">
+            <option value="Salary">💼 Salary/Income</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Type</label>
+        <select [(ngModel)]="selectedType" (change)="onFilterChange()" class="filter-select">
+          <option value="all">All Types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select [(ngModel)]="sortBy" (change)="onFilterChange()" class="filter-select">
+          <option value="date">Date</option>
+          <option value="amount">Amount</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Order</label>
+        <select [(ngModel)]="sortOrder" (change)="onFilterChange()" class="filter-select">
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
+      </div>
+
+      <button class="btn btn-secondary" (click)="clearFilters()">
+        <i [attr.data-lucide]="'x'"></i>
+        Clear
+      </button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Transaction Form -->
+  <div *ngIf="showAddForm && authService.isAdmin()" class="transaction-form">
+    <div class="form-header">
+      <h3>{{ editingTransaction ? 'Edit Transaction' : 'Add Transaction' }}</h3>
+      <button class="btn btn-ghost" (click)="cancelForm()">
+        <i [attr.data-lucide]="'x'"></i>
+      </button>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Date</label>
+        <input 
+          type="date" 
+          [(ngModel)]="formData.date"
+          class="form-input"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Type</label>
+        <select [(ngModel)]="formData.type" class="form-input">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [(ngModel)]="formData.category" class="form-input">
+          <option value="">Select category</option>
+          <optgroup label="Food & Dining">
+            <option value="Food">🍔 Food & Dining</option>
+          </optgroup>
+          <optgroup label="Transportation">
+            <option value="Transport">🚗 Transportation</option>
+          </optgroup>
+          <optgroup label="Entertainment">
+            <option value="Entertainment">🎬 Entertainment</option>
+          </optgroup>
+          <optgroup label="Shopping">
+            <option value="Shopping">🛍️ Shopping</option>
+          </optgroup>
+          <optgroup label="Bills & Utilities">
+            <option value="Bills">📄 Bills & Utilities</option>
+          </optgroup>
+          <optgroup label="Healthcare">
+            <option value="Healthcare">🏥 Healthcare</option>
+          </optgroup>
+          <optgroup label="Education">
+            <option value="Education">📚 Education</option>
+          </optgroup>
+          <optgroup label="Income">
+            <option value="Salary">💼 Salary/Income</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Amount</label>
+        <input 
+          type="number" 
+          [(ngModel)]="formData.amount"
+          placeholder="0.00"
+          step="0.01"
+          class="form-input"
+        >
+      </div>
+
+      <div class="form-group full-width">
+        <label>Description</label>
+        <input 
+          type="text" 
+          [(ngModel)]="formData.description"
+          placeholder="Enter description"
+          class="form-input"
+        >
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" (click)="cancelForm()">Cancel</button>
+      <button class="btn btn-primary" (click)="saveTransaction()">
+        {{ editingTransaction ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Transactions List -->
+  <div class="transactions-list">
+    <div *ngIf="filteredTransactions.length === 0" class="empty-state">
+      <i [attr.data-lucide]="'inbox'"></i>
+      <h3>No transactions found</h3>
+      <p>Try adjusting your filters or add a new transaction.</p>
+    </div>
+
+    <div 
+      *ngFor="let transaction of filteredTransactions" 
+      class="transaction-item"
+      [class.income]="transaction.type === 'income'"
+      [class.expense]="transaction.type === 'expense'"
+    >
+      <div class="transaction-icon">
+        <i [attr.data-lucide]="getTransactionIcon(transaction.category)"></i>
+      </div>
+      
+      <div class="transaction-details">
+        <div class="transaction-main">
+          <span class="transaction-description">{{ transaction.description }}</span>
+          <span class="transaction-category">{{ transaction.category }}</span>
+        </div>
+        <div class="transaction-meta">
+          <span class="transaction-date">{{ formatDate(transaction.date) }}</span>
+          <span class="transaction-type">{{ transaction.type }}</span>
+        </div>
+      </div>
+
+      <div class="transaction-amount">
+        <span class="amount" [class.income]="transaction.type === 'income'" [class.expense]="transaction.type === 'expense'">
+          {{ transaction.type === 'income' ? '+' : '-' }}{{ formatCurrency(transaction.amount) }}
+        </span>
+      </div>
+
+      <div *ngIf="authService.isAdmin()" class="transaction-actions">
+        <button class="btn btn-ghost btn-sm" (click)="editTransaction(transaction)">
+          <i [attr.data-lucide]="'edit-2'"></i>
+        </button>
+        <button class="btn btn-ghost btn-sm btn-danger" (click)="deleteTransaction(transaction.id)">
+          <i [attr.data-lucide]="'trash-2'"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

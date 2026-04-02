@@ -1,59 +1,138 @@
-# FinanceDashboard1
+# Finance Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+A comprehensive finance tracking application built with Angular that helps users monitor their financial activity, track transactions, and gain insights into their spending patterns.
 
-## Development server
+## Features
 
-To start a local development server, run:
+### 📊 Dashboard Overview
+- **Summary Cards**: View total balance, income, and expenses at a glance
+- **Balance Trend**: Visualize your financial balance over the last 30 days
+- **Spending Breakdown**: Pie chart showing expenses by category
+- **Top Categories**: Quick view of your highest spending categories
+
+### 💳 Transactions Management
+- **Complete CRUD Operations**: Add, edit, and delete transactions
+- **Advanced Filtering**: Filter by category, type, date range, and search terms
+- **Sorting Options**: Sort by date or amount in ascending/descending order
+- **Transaction Categories**: Organize expenses into meaningful categories
+
+### 🎭 Role-Based Access Control
+- **Viewer Role**: Read-only access to view financial data
+- **Admin Role**: Full access to add, edit, and delete transactions
+- **Easy Role Switching**: Toggle between roles for demonstration
+
+### 💡 Financial Insights
+- **Spending Analysis**: Automated insights about your financial habits
+- **Monthly Comparisons**: Compare spending month-over-month
+- **Savings Rate**: Track your savings percentage
+- **Budget Alerts**: Get notified about high-spending categories
+- **Smart Tips**: Personalized recommendations based on your spending
+
+### 🎨 User Experience
+- **Dark Mode**: Toggle between light and dark themes
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
+- **Modern UI**: Clean, intuitive interface with smooth animations
+- **Data Persistence**: All data saved to local storage
+
+### 📤 Export Functionality
+- **JSON Export**: Download transaction data in JSON format
+- **CSV Export**: Export data for use in spreadsheet applications
+
+## Technology Stack
+
+- **Frontend**: Angular 21 with TypeScript
+- **Charts**: Chart.js with ng2-charts
+- **Icons**: Lucide Angular
+- **Styling**: Custom CSS with CSS variables for theming
+- **Data Storage**: LocalStorage for persistence
+
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Start the development server**
+   ```bash
+   npm start
+   ```
+
+3. **Open your browser**
+   Navigate to `http://localhost:4200`
+
+### Build for Production
 
 ```bash
-ng serve
+npm run build
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Project Structure
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── dashboard/          # Main dashboard component
+│   │   ├── transactions/       # Transaction management
+│   │   ├── insights/           # Financial insights
+│   │   ├── header/            # Application header
+│   │   └── navigation/        # Navigation menu
+│   ├── services/
+│   │   ├── data.service.ts     # Data management
+│   │   ├── auth.service.ts     # Role management
+│   │   └── storage.service.ts  # Local storage operations
+│   ├── models/
+│   │   └── transaction.model.ts # Data models
+│   ├── app.config.ts          # Angular configuration
+│   ├── app.routes.ts          # Routing configuration
+│   ├── app.html               # Main template
+│   └── app.ts                # Root component
+└── styles.css                # Global styles
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Data Models
 
-```bash
-ng generate --help
+### Transaction
+```typescript
+interface Transaction {
+  id: string;
+  date: Date;
+  amount: number;
+  category: string;
+  description: string;
+  type: 'income' | 'expense';
+}
 ```
 
-## Building
+## Role-Based Access
 
-To build the project run:
+### Viewer Role
+- ✅ View dashboard and financial summaries
+- ✅ Browse and filter transactions
+- ✅ Export data
+- ❌ Cannot add, edit, or delete transactions
 
-```bash
-ng build
-```
+### Admin Role
+- ✅ All viewer permissions
+- ✅ Add new transactions
+- ✅ Edit existing transactions
+- ✅ Delete transactions
+- ✅ Access to all management features
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Data Persistence
 
-## Running unit tests
+The application uses localStorage to persist:
+- All transaction data
+- User preferences (theme, role selection)
+- Filter settings
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+---
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Built with ❤️ using Angular**

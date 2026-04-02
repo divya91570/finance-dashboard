@@ -1,0 +1,85 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Finance Dashboard</h1>
+    <p>Track your financial activity and spending patterns</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="card-icon balance">
+        <i data-lucide="wallet"></i>
+      </div>
+      <div class="card-content">
+        <h3>Total Balance</h3>
+        <p class="card-value">{{ formatCurrency(summary?.totalBalance || 0) }}</p>
+        <div class="card-change" [ngClass]="getChangeColor(summary?.monthlyChange || 0)">
+          <span>{{ getChangeIcon(summary?.monthlyChange || 0) }}</span>
+          <span>{{ abs(summary?.monthlyChange || 0) | number:'1.1-1' }}% this month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="card-icon income">
+        <i data-lucide="trending-up"></i>
+      </div>
+      <div class="card-content">
+        <h3>Total Income</h3>
+        <p class="card-value">{{ formatCurrency(summary?.totalIncome || 0) }}</p>
+        <div class="card-subtitle">All time earnings</div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="card-icon expenses">
+        <i data-lucide="trending-down"></i>
+      </div>
+      <div class="card-content">
+        <h3>Total Expenses</h3>
+        <p class="card-value">{{ formatCurrency(summary?.totalExpenses || 0) }}</p>
+        <div class="card-subtitle">All time spending</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3>Balance Trend</h3>
+        <p class="chart-subtitle">Last 30 days</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="balanceChartData" [options]="balanceChartOptions"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3>Spending Breakdown</h3>
+        <p class="chart-subtitle">By category</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="spendingChartData" [options]="spendingChartOptions"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Spending Categories -->
+  <div class="top-categories">
+    <h3>Top Spending Categories</h3>
+    <div class="categories-list">
+      <div class="category-item" *ngFor="let category of spendingByCategory.slice(0, 5)">
+        <div class="category-info">
+          <div class="category-dot" [style.backgroundColor]="getCategoryColor(category.category)"></div>
+          <span class="category-name">{{ category.category }}</span>
+        </div>
+        <div class="category-amount">
+          <span class="amount">{{ formatCurrency(category.amount) }}</span>
+          <span class="percentage">{{ category.percentage | number:'1.1' }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

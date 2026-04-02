@@ -1,0 +1,36 @@
+<header class="app-header">
+  <div class="header-content">
+    <div class="header-left">
+      <div class="logo">
+        <i data-lucide="pie-chart"></i>
+        <span>FinanceTracker</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Role Selector -->
+      <div class="role-selector">
+        <label for="role-select">Role:</label>
+        <select 
+          id="role-select" 
+          [value]="currentRole" 
+          (change)="onRoleChange($any($event.target).value)"
+          class="role-select"
+        >
+          <option value="viewer">Viewer</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="role-indicator" [class.admin]="currentRole === 'admin'">
+          <i data-lucide="shield"></i>
+          <span>{{ currentRole === 'admin' ? 'Admin' : 'Viewer' }}</span>
+        </div>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button class="theme-toggle" (click)="toggleDarkMode()">
+        <i data-lucide="sun" *ngIf="!isDarkMode"></i>
+        <i data-lucide="moon" *ngIf="isDarkMode"></i>
+      </button>
+    </div>
+  </div>
+</header>
